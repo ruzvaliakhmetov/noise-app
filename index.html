@@ -178,8 +178,11 @@
       const ua = navigator.userAgent || '';
       const platform = navigator.platform || '';
       const isiPhoneOrIPad = /iPad|iPhone|iPod/.test(ua);
-      const iPadOSDesktopMode = platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-      return isiPhoneOrIPad || iPadOSDesktopMode;
+      const iPadOSDesktopMode =
+        platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+      const isAndroid = /Android/i.test(ua);
+    
+      return isiPhoneOrIPad || iPadOSDesktopMode || isAndroid;
     }
 
     function createUnlockWavBlob() {
